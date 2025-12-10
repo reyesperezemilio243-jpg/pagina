@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Resúmenes de Materias — TIC</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/placeholder.png" alt="logo" class="logo">
+      <h1>Resúmenes de Materias</h1>
+    </div>
+    <nav class="top-actions">
+      <a href="index.html" class="btn-link">Inicio</a>
+      <a href="reticula.html" class="btn-link">Retícula</a>
+      <a href="horarios.html" class="btn-link">Horarios</a>
+      <a href="profesores.html" class="btn-link">Profesores</a>
+      <a href="resumenes.html" class="btn-link active">Resúmenes</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h2 class="page-title">Resúmenes por materia</h2>
+    <div class="resumen-list" id="resumen-list">
+      <!-- tarjetas por JS -->
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Resumenes cortos para orientar a los estudiantes.</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const resumenes = await fetch('data/resumenes.json').then(r => r.json());
+      const list = document.getElementById('resumen-list');
+      const hashKey = decodeURIComponent(location.hash.replace('#',''));
+      resumenes.forEach(r => {
+        const card = document.createElement('article');
+        card.className = 'res-card';
+        card.id = r.clave;
+        card.innerHTML = `
+          <h3>${r.nombre} <small class="clave">${r.clave}</small></h3>
+          <p><strong>Objetivo:</strong> ${r.objetivo}</p>
+          <p><strong>Temas principales:</strong></p>
+          <ul>${r.temas.map(t=>`<li>${t}</li>`).join('')}</ul>
+          <p><strong>Requisitos:</strong> ${r.requisitos || 'Ninguno'}</p>
+        `;
+        list.appendChild(card);
+      });
+
+      if (hashKey) {
+        const el = document.getElementById(hashKey);
+        if (el) el.scrollIntoView({behavior:'smooth'});
+      }
+    });
+  </script>
+</body>
+</html>

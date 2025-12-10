@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Retícula — TIC</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/placeholder.png" alt="logo" class="logo">
+      <h1>Retícula — TIC</h1>
+    </div>
+    <nav class="top-actions">
+      <a href="index.html" class="btn-link">Inicio</a>
+      <a href="reticula.html" class="btn-link active">Retícula</a>
+      <a href="horarios.html" class="btn-link">Horarios</a>
+      <a href="profesores.html" class="btn-link">Profesores</a>
+      <a href="resumenes.html" class="btn-link">Resúmenes</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h2 class="page-title">Retícula de la carrera</h2>
+    <div class="reticula-grid" id="reticula-grid">
+      <!-- Columnas por semestre renderizadas por JS -->
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Datos suministrados por coordinación académica (simulado).</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    // Renderiza retícula al cargar
+    document.addEventListener('DOMContentLoaded', async () => {
+      const data = await fetch('data/reticula.json').then(r => r.json());
+      const grid = document.getElementById('reticula-grid');
+      // Crear columnas por semestre
+      data.semestres.forEach(sem => {
+        const col = document.createElement('div');
+        col.className = 'semestre-col';
+        col.innerHTML = `<h3>Sem ${sem.numero}</h3>`;
+        sem.materias.forEach(mat => {
+          const m = document.createElement('div');
+          m.className = 'materia-card';
+          m.innerHTML = `<strong>${mat.nombre}</strong><div class="meta">${mat.clave} · ${mat.area}</div>`;
+          m.addEventListener('click', () => {
+            // ir a resumen si existe
+            window.location.href = `resumenes.html#${encodeURIComponent(mat.clave)}`;
+          });
+          col.appendChild(m);
+        });
+        grid.appendChild(col);
+      });
+    });
+  </script>
+</body>
+</html>

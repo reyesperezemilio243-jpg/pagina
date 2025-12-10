@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Horarios — TIC</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/placeholder.png" alt="logo" class="logo">
+      <h1>Horarios y Aulas</h1>
+    </div>
+    <nav class="top-actions">
+      <a href="index.html" class="btn-link">Inicio</a>
+      <a href="reticula.html" class="btn-link">Retícula</a>
+      <a href="horarios.html" class="btn-link active">Horarios</a>
+      <a href="profesores.html" class="btn-link">Profesores</a>
+      <a href="resumenes.html" class="btn-link">Resúmenes</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h2 class="page-title">Horarios</h2>
+
+    <div class="filters">
+      <label>Semestre:
+        <select id="f-sem"></select>
+      </label>
+      <label>Grupo:
+        <select id="f-grupo">
+          <option value="">Todos</option>
+        </select>
+      </label>
+      <button id="btn-filter" class="button small">Filtrar</button>
+      <button id="btn-reset" class="button small ghost">Reset</button>
+    </div>
+
+    <table class="main-table" id="tabla-horarios">
+      <thead>
+        <tr>
+          <th>Materia</th>
+          <th>Profesor</th>
+          <th>Día</th>
+          <th>Hora</th>
+          <th>Aula</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- datos cargados por JS -->
+      </tbody>
+    </table>
+  </main>
+
+  <footer class="footer">
+    <p>Actualizado por coordinación académica (simulado).</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const horarios = await fetch('data/horarios.json').then(r => r.json());
+      const semSelect = document.getElementById('f-sem');
+      const grupoSelect = document.getElementById('f-grupo');
+      // llenar semestres disponibles
+      const semestres = Array.from(new Set(horarios.map(h => h.semestre))).sort((a,b)=>a-b);
+      semSelect.innerHTML = '<option value="">Todos</option>' + semestres.map(s=>`<option value="${s}">Sem ${s}</option>`).join('');
+      const tbody = document.querySelector('#tabla-horarios tbody');
+
+      function render(filter = {}) {
+        tbody.innerHTML = '';
+        const list = horarios.filter(h => {
+          if (filter.semestre && h.semestre != filter.semestre) return false;
+          if (filter.grupo && filter.grupo !== '' && h.grupo !== filter.grupo) return false;
+          return true;
+        });
+        list.forEach(row => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `<td>${row.materia}</td>
+                          <td><a href="perfil-profesor.html?id=${encodeURIComponent(row.profesorId)}">${row.profesor}</a></td>
+                          <td>${row.dia}</td>
+                          <td>${row.hora}</td>
+                          <td>${row.aula}</td>`;
+          tbody.appendChild(tr);
+        });
+      }
+
+      // llenar grupos únicos
+      const grupos = Array.from(new Set(horarios.map(h => h.grupo))).filter(g=>g).sort();
+      grupoSelect.innerHTML += grupos.map(g=>`<option value="${g}">${g}</option>`).join('');
+
+      document.getElementById('btn-filter').addEventListener('click', () => {
+        render({semestre: semSelect.value, grupo: grupoSelect.value});
+      });
+
+      document.getElementById('btn-reset').addEventListener('click', () => {
+        semSelect.value = ''; grupoSelect.value = '';
+        render({});
+      });
+
+      // render inicial
+      render({});
+    });
+  </script>
+</body>
+</html>

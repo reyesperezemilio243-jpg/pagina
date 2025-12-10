@@ -1,0 +1,134 @@
+:root{
+  --azul:#2563EB;
+  --azul-claro:#DCEAFE;
+  --gris-claro:#F3F4F6;
+  --gris-osc:#1F2937;
+  --blanco:#FFFFFF;
+  --card-radius:12px;
+  --max-width:1100px;
+  --gap:18px;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:linear-gradient(180deg,var(--gris-claro),#fff);
+  color:var(--gris-osc);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 20px;
+  background:var(--blanco);
+  border-bottom:1px solid #e6e9ef;
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+
+.brand{display:flex;align-items:center;gap:12px}
+.brand .logo{width:44px;height:44px;border-radius:8px;object-fit:cover}
+.brand h1{font-size:1.05rem;margin:0;color:var(--azul)}
+
+.top-actions{display:flex;gap:10px;align-items:center}
+.btn-link{color:#444;text-decoration:none;padding:8px 10px;border-radius:8px}
+.btn-link.active{background:var(--azul-claro);color:var(--azul);font-weight:600}
+
+/* container */
+.container{
+  max-width:var(--max-width);
+  margin:24px auto;
+  padding:0 18px 60px;
+}
+
+/* Cards Grid */
+.cards-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:var(--gap);
+  margin-bottom:22px;
+}
+
+.card{
+  background:var(--blanco);
+  border-radius:var(--card-radius);
+  padding:20px;
+  box-shadow:0 6px 18px rgba(31,41,55,0.06);
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  min-height:160px;
+  justify-content:space-between;
+}
+.card .card-icon{font-size:32px}
+.card-primary{border-top:4px solid var(--azul)}
+.card-accent{border-top:4px solid #10B981}
+.card-secondary{border-top:4px solid #F59E0B}
+
+.button{
+  display:inline-block;
+  background:var(--azul);
+  color:var(--blanco);
+  padding:8px 12px;
+  border-radius:10px;
+  text-decoration:none;
+  font-weight:600;
+}
+.button.ghost{background:transparent;color:var(--azul);border:1px solid #e7eefc}
+.button.small{padding:6px 8px;font-size:0.9rem}
+
+/* Announcements */
+.announcements{margin-top:20px;background:var(--blanco);padding:16px;border-radius:10px;box-shadow:0 6px 14px rgba(31,41,55,0.04)}
+
+/* Reticula grid */
+.reticula-grid{display:flex;gap:12px;overflow:auto;padding-bottom:12px}
+.semestre-col{min-width:200px;background:var(--blanco);padding:12px;border-radius:10px;box-shadow:0 6px 14px rgba(31,41,55,0.03)}
+.semestre-col h3{margin:0 0 8px 0}
+.materia-card{background:var(--azul-claro);padding:10px;border-radius:8px;margin-bottom:8px;cursor:pointer}
+.materia-card .meta{font-size:0.85rem;color:#334155}
+
+/* Table */
+.filters{display:flex;gap:12px;align-items:center;margin:12px 0}
+.filters label{font-size:0.95rem}
+.main-table{width:100%;border-collapse:collapse;background:var(--blanco);border-radius:8px;overflow:hidden;box-shadow:0 6px 14px rgba(31,41,55,0.04)}
+.main-table thead{background:#f8fafc}
+.main-table th, .main-table td{padding:12px;border-bottom:1px solid #eef2f6;text-align:left}
+
+/* Professors */
+.prof-list{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.prof-card{display:flex;gap:12px;padding:12px;background:var(--blanco);border-radius:10px;align-items:center;box-shadow:0 6px 14px rgba(31,41,55,0.03)}
+.prof-photo{width:70px;height:70px;border-radius:8px;object-fit:cover}
+.prof-info h3{margin:0}
+.prof-actions{margin-top:8px}
+
+/* Resumenes */
+.resumen-list{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.res-card{background:var(--blanco);padding:14px;border-radius:10px;box-shadow:0 6px 14px rgba(31,41,55,0.03)}
+.clave{font-size:0.85rem;color:#6b7280;margin-left:8px}
+
+/* Perfil */
+.perfil-card{display:flex;gap:20px;background:var(--blanco);padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(31,41,55,0.04)}
+.perfil-photo{width:140px;height:140px;border-radius:12px;object-fit:cover}
+.perfil-info h2{margin:0}
+
+/* footer */
+.footer{max-width:var(--max-width);margin:18px auto;padding:8px 18px;color:#6b7280;font-size:0.95rem}
+
+/* responsive */
+@media (max-width:900px){
+  .cards-grid{grid-template-columns:repeat(2,1fr)}
+  .prof-list, .resumen-list{grid-template-columns:1fr}
+  .reticula-grid{flex-wrap:nowrap}
+}
+@media (max-width:600px){
+  .cards-grid{grid-template-columns:1fr}
+  .top-actions{display:none}
+  .brand h1{font-size:0.98rem}
+  .reticula-grid{overflow-x:auto}
+  .container{padding:0 12px}
+}

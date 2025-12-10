@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Plataforma Académica TIC — Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/placeholder.png" alt="logo" class="logo">
+      <h1>Plataforma Académica TIC</h1>
+    </div>
+    <nav class="top-actions">
+      <a href="index.html" class="btn-link active">Inicio</a>
+      <a href="reticula.html" class="btn-link">Retícula</a>
+      <a href="horarios.html" class="btn-link">Horarios</a>
+      <a href="profesores.html" class="btn-link">Profesores</a>
+      <a href="resumenes.html" class="btn-link">Resúmenes</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="cards-grid">
+      <article class="card card-primary">
+        <div class="card-icon">📚</div>
+        <h2>Retícula</h2>
+        <p>Consulta la retícula completa por semestres.</p>
+        <a class="button" href="reticula.html">Ver retícula</a>
+      </article>
+
+      <article class="card card-accent">
+        <div class="card-icon">🕒</div>
+        <h2>Horarios</h2>
+        <p>Visualiza horarios por materia, grupo y aula.</p>
+        <a class="button" href="horarios.html">Ver horarios</a>
+      </article>
+
+      <article class="card card-secondary">
+        <div class="card-icon">👨‍🏫</div>
+        <h2>Profesores</h2>
+        <p>Ficha profesional y materias que imparten.</p>
+        <a class="button" href="profesores.html">Ver profesores</a>
+      </article>
+    </section>
+
+    <section class="announcements">
+      <h3>Avisos recientes</h3>
+      <ul id="avisos">
+        <li>Bienvenido al prototipo de la plataforma TIC.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Instituto Tecnológico de Tlalnepantla — Proyecto de Administración de Proyectos</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

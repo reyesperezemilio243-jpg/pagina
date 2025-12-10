@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Profesores — TIC</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/placeholder.png" alt="logo" class="logo">
+      <h1>Profesores</h1>
+    </div>
+    <nav class="top-actions">
+      <a href="index.html" class="btn-link">Inicio</a>
+      <a href="reticula.html" class="btn-link">Retícula</a>
+      <a href="horarios.html" class="btn-link">Horarios</a>
+      <a href="profesores.html" class="btn-link active">Profesores</a>
+      <a href="resumenes.html" class="btn-link">Resúmenes</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h2 class="page-title">Profesores asignados</h2>
+    <div id="prof-list" class="prof-list">
+      <!-- tarjetas generadas por JS -->
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Si necesitas contacto institucional, solicita a coordinación académica.</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const profesores = await fetch('data/profesores.json').then(r => r.json());
+      const list = document.getElementById('prof-list');
+      profesores.forEach(p => {
+        const card = document.createElement('article');
+        card.className = 'prof-card';
+        card.innerHTML = `
+          <img src="assets/placeholder.png" alt="foto" class="prof-photo">
+          <div class="prof-info">
+            <h3>${p.nombre}</h3>
+            <div class="meta">${p.grado || ''}</div>
+            <div>Materias: ${p.materias.join(', ')}</div>
+            <div class="prof-actions">
+              <a class="button small" href="perfil-profesor.html?id=${encodeURIComponent(p.id)}">Ver perfil</a>
+            </div>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Perfil del Profesor — TIC</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/placeholder.png" alt="logo" class="logo">
+      <h1>Profesor</h1>
+    </div>
+    <nav class="top-actions">
+      <a href="index.html" class="btn-link">Inicio</a>
+      <a href="reticula.html" class="btn-link">Retícula</a>
+      <a href="horarios.html" class="btn-link">Horarios</a>
+      <a href="profesores.html" class="btn-link">Profesores</a>
+      <a href="resumenes.html" class="btn-link">Resúmenes</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div id="perfil" class="perfil-wrap">
+      <!-- llenado por JS -->
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Información de contacto institucional disponible mediante coordinación.</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const params = new URLSearchParams(location.search);
+      const id = params.get('id');
+      const profesores = await fetch('data/profesores.json').then(r => r.json());
+      const p = profesores.find(x => String(x.id) === String(id)) || profesores[0];
+      const wrap = document.getElementById('perfil');
+      wrap.innerHTML = `
+        <div class="perfil-card">
+          <img src="assets/placeholder.png" alt="foto" class="perfil-photo">
+          <div class="perfil-info">
+            <h2>${p.nombre}</h2>
+            <p class="meta">${p.grado || ''}</p>
+            <h4>Materias</h4>
+            <p>${p.materias.join(', ')}</p>
+            <h4>Experiencia</h4>
+            <p>${p.experiencia || 'Información no disponible'}</p>
+            <div class="perfil-actions">
+              <a class="button" href="horarios.html">Ver horarios relacionados</a>
+              <a class="button ghost" href="profesores.html">Regresar</a>
+            </div>
+          </div>
+        </div>
+      `;
+    });
+  </script>
+</body>
+</html>
